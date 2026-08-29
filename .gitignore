@@ -1,0 +1,45 @@
+# Compiled class files
+target/
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.vscode/
+*.code-workspace
+.factorypath
+bin/
+
+# Maven
+*.log
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test output (auto-generated, not tracked)
+screenshots/*.png
+reports/*.html
+reports/*.json
+logs/*.log
+test-output/
+test-results/
+
+# Keep the directories but not the generated content
+!screenshots/.gitkeep
+!reports/.gitkeep
+!logs/.gitkeep
+!test-results/.gitkeep
+
+# Environment-specific
+*.env
+.env.local

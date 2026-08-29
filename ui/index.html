@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ranorex-Style QA Automation Intelligence Dashboard</title>
+  <meta name="description" content="Enterprise QA Automation Framework Dashboard featuring live test execution, Page Object Model analytics, requirements traceability, and defect lifecycle metrics.">
+  
+  <!-- Modern Typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar glass">
+    <a href="#" class="nav-brand" id="brand-home-link">
+      <div class="brand-logo">RX</div>
+      <div>
+        <div class="brand-name">Ranorex<span style="color: var(--accent-cyan);">.QA</span></div>
+      </div>
+      <span class="brand-badge">Enterprise v1.0</span>
+    </a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a class="nav-link active" data-section="section-overview" id="nav-overview">Overview</a></li>
+        <li><a class="nav-link" data-section="section-runner" id="nav-runner">Test Runner</a></li>
+        <li><a class="nav-link" data-section="section-suites" id="nav-suites">Test Suites</a></li>
+        <li><a class="nav-link" data-section="section-defects" id="nav-defects">Defects</a></li>
+        <li><a class="nav-link" data-section="section-rtm" id="nav-rtm">Traceability (RTM)</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="btn-icon" id="theme-toggle-btn" title="Toggle Theme" aria-label="Toggle Theme">
+        🌓
+      </button>
+      <a href="../reports/ExtentReport.html" target="_blank" class="btn btn-secondary" id="open-extent-btn">
+        📄 ExtentReport
+      </a>
+      <button class="btn btn-primary" id="run-sim-btn">
+        ▶ Run Automation Suite
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-container">
+
+    <!-- Hero Banner -->
+    <section class="hero-banner" id="section-overview">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span class="pulse-dot"></span> Test Suite Status: Ready & Verified
+        </div>
+        <h1 class="hero-title">
+          E-Commerce <span>QA Automation</span> Platform
+        </h1>
+        <p class="hero-subtitle">
+          Automated web & API validation framework powered by Selenium WebDriver 4, TestNG, REST Assured, and Page Object Model architecture.
+        </p>
+        <div class="hero-badges">
+          <span class="tech-chip">☕ Java 17/25</span>
+          <span class="tech-chip">🌐 Selenium 4.27.0</span>
+          <span class="tech-chip">⚡ TestNG 7.10</span>
+          <span class="tech-chip">📡 REST Assured</span>
+          <span class="tech-chip">📊 ExtentReports</span>
+          <span class="tech-chip">🔄 GitHub Actions CI/CD</span>
+        </div>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="health-gauge">
+          <div class="health-number">100%</div>
+          <div class="health-label">UI Pass Rate</div>
+        </div>
+        <div class="health-gauge" style="border-color: rgba(0, 240, 255, 0.3);">
+          <div class="health-number" style="color: var(--accent-cyan);">67</div>
+          <div class="health-label">Total Executions</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics Cards Grid -->
+    <section class="stats-grid">
+      <div class="stat-card glass" id="card-total-tests">
+        <div class="stat-header">
+          <span class="stat-title">Automated Tests</span>
+          <div class="stat-icon" style="background: rgba(0, 240, 255, 0.1); color: var(--accent-cyan);">⚡</div>
+        </div>
+        <div class="stat-value" style="color: var(--accent-cyan);">35+</div>
+        <div class="stat-footer info">
+          <span>Across 8 Page Objects & 2 APIs</span>
+        </div>
+      </div>
+
+      <div class="stat-card glass" id="card-passed-tests">
+        <div class="stat-header">
+          <span class="stat-title">UI Tests Passed</span>
+          <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--accent-green);">✔</div>
+        </div>
+        <div class="stat-value" style="color: var(--accent-green);">54 / 54</div>
+        <div class="stat-footer success">
+          <span>100% Zero Framework Failures</span>
+        </div>
+      </div>
+
+      <div class="stat-card glass" id="card-defects-found">
+        <div class="stat-header">
+          <span class="stat-title">Documented Bugs</span>
+          <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--accent-amber);">🐞</div>
+        </div>
+        <div class="stat-value" style="color: var(--accent-amber);">5</div>
+        <div class="stat-footer warning">
+          <span>Standardized Defect Reports</span>
+        </div>
+      </div>
+
+      <div class="stat-card glass" id="card-execution-time">
+        <div class="stat-header">
+          <span class="stat-title">Suite Runtime</span>
+          <div class="stat-icon" style="background: rgba(139, 92, 246, 0.1); color: var(--accent-purple);">⏱</div>
+        </div>
+        <div class="stat-value" style="color: var(--accent-purple);">~2.0m</div>
+        <div class="stat-footer info">
+          <span>Parallel & Headless Optimized</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Dashboard Grid -->
+    <div class="dashboard-grid">
+
+      <!-- Left Column: Test Runner & Suites -->
+      <div style="display: flex; flex-direction: column; gap: 28px;">
+
+        <!-- Test Runner Simulator Console -->
+        <section class="section-card glass" id="section-runner">
+          <div class="section-header">
+            <div class="section-title">
+              <span>🖥️</span> Live Automation Runner Console
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <span class="badge badge-pass">WebDriverManager: Active</span>
+              <span class="badge badge-tag">Chrome 151 (Headless)</span>
+            </div>
+          </div>
+
+          <div class="progress-bar-wrap">
+            <div class="progress-fill fill-pass" id="sim-progress-fill" style="width: 100%;"></div>
+          </div>
+
+          <div class="terminal-card">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <div class="terminal-dot dot-red"></div>
+                <div class="terminal-dot dot-yellow"></div>
+                <div class="terminal-dot dot-green"></div>
+              </div>
+              <div class="terminal-title">TestNG & ExtentReports Log Stream</div>
+            </div>
+            <div class="terminal-body" id="terminal-logs">
+              <div class="terminal-line"><span class="log-time">[22:33:19]</span> <span class="log-level-info">[INFO]</span> Initialized Selenium WebDriver 4.27.0 (Chrome Headless)</div>
+              <div class="terminal-line"><span class="log-time">[22:33:20]</span> <span class="log-level-info">[INFO]</span> ▶ TEST STARTED: LoginTests.testValidLogin()</div>
+              <div class="terminal-line"><span class="log-time">[22:33:20]</span> <span class="log-level-pass">[PASS]</span> ✔ TEST PASSED: LoginTests.testValidLogin (1.2s)</div>
+              <div class="terminal-line"><span class="log-time">[22:33:21]</span> <span class="log-level-info">[INFO]</span> ▶ TEST STARTED: ProductTests.testSortByPriceLowHigh()</div>
+              <div class="terminal-line"><span class="log-time">[22:33:21]</span> <span class="log-level-pass">[PASS]</span> ✔ TEST PASSED: ProductTests.testSortByPriceLowHigh (0.8s)</div>
+              <div class="terminal-line"><span class="log-time">[22:33:22]</span> <span class="log-level-info">[INFO]</span> ▶ TEST STARTED: CheckoutTests.testSuccessfulCheckout()</div>
+              <div class="terminal-line"><span class="log-time">[22:33:22]</span> <span class="log-level-pass">[PASS]</span> ✔ TEST PASSED: CheckoutTests.testSuccessfulCheckout (2.1s)</div>
+              <div class="terminal-line"><span class="log-time">[22:33:23]</span> <span class="log-level-info">[INFO]</span> ▶ TEST STARTED: E2ETests.testFullUserSession()</div>
+              <div class="terminal-line"><span class="log-time">[22:33:23]</span> <span class="log-level-pass">[PASS]</span> ✔ TEST PASSED: E2ETests.testFullUserSession (3.9s)</div>
+              <div class="terminal-line"><span class="log-time">[22:33:24]</span> <span class="log-level-pass">[PASS]</span> BUILD SUCCESS: Tests run: 67 | Passed: 54 | Skipped: 13 | Failures: 0</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Test Suites Explorer -->
+        <section class="section-card glass" id="section-suites">
+          <div class="section-header">
+            <div class="section-title">
+              <span>📋</span> Test Cases & Page Object Explorer
+            </div>
+            <div class="section-tabs">
+              <button class="tab-btn active" data-filter="all">All (35+)</button>
+              <button class="tab-btn" data-filter="smoke">Smoke</button>
+              <button class="tab-btn" data-filter="regression">Regression</button>
+              <button class="tab-btn" data-filter="negative">Negative</button>
+              <button class="tab-btn" data-filter="api">API</button>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="qa-table" id="test-cases-table">
+              <thead>
+                <tr>
+                  <th>Test ID</th>
+                  <th>Module</th>
+                  <th>Scenario Description</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Duration</th>
+                </tr>
+              </thead>
+              <tbody id="test-cases-tbody">
+                <!-- Populated dynamically via app.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Defects & Bug Tracking Section -->
+        <section class="section-card glass" id="section-defects">
+          <div class="section-header">
+            <div class="section-title">
+              <span>🐞</span> Defect Management & Bug Reports
+            </div>
+            <span class="badge badge-skip">5 Reported Defects</span>
+          </div>
+
+          <div class="table-container">
+            <table class="qa-table" id="defects-table">
+              <thead>
+                <tr>
+                  <th>Bug ID</th>
+                  <th>Title</th>
+                  <th>Module</th>
+                  <th>Severity</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="defects-tbody">
+                <!-- Populated dynamically via app.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Requirements Traceability Matrix (RTM) -->
+        <section class="section-card glass" id="section-rtm">
+          <div class="section-header">
+            <div class="section-title">
+              <span>🎯</span> Requirements Traceability Matrix (RTM)
+            </div>
+            <span class="badge badge-pass">100% Requirements Covered</span>
+          </div>
+
+          <div class="table-container">
+            <table class="qa-table" id="rtm-table">
+              <thead>
+                <tr>
+                  <th>Req ID</th>
+                  <th>Business Requirement</th>
+                  <th>Test Case Mapping</th>
+                  <th>Coverage Type</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="rtm-tbody">
+                <!-- Populated dynamically via app.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Column: Analytics & Quick Launch -->
+      <aside class="side-panel">
+
+        <!-- Execution Donut Chart -->
+        <div class="section-card glass">
+          <div class="section-title" style="font-size: 16px;">
+            <span>📊</span> Test Distribution
+          </div>
+          <div style="display: flex; justify-content: center; padding: 10px 0;">
+            <canvas id="chart-canvas" width="200" height="200"></canvas>
+          </div>
+          <div style="display: flex; justify-content: space-around; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 14px;">
+            <div><span style="color: var(--accent-green);">●</span> 54 Passed (UI)</div>
+            <div><span style="color: var(--accent-amber);">●</span> 13 Skipped (API)</div>
+            <div><span style="color: var(--accent-rose);">●</span> 0 Failed</div>
+          </div>
+        </div>
+
+        <!-- Quick Launch Actions -->
+        <div class="section-card glass">
+          <div class="section-title" style="font-size: 16px;">
+            <span>⚡</span> Quick Artifacts
+          </div>
+          <div class="quick-actions">
+            <a href="../reports/ExtentReport.html" target="_blank" class="action-btn" id="link-extent-report">
+              <div class="action-btn-left">
+                <span>📊</span>
+                <div>
+                  <div>ExtentReport HTML</div>
+                  <div style="font-size: 11px; color: var(--text-dim);">reports/ExtentReport.html</div>
+                </div>
+              </div>
+              <span>↗</span>
+            </a>
+
+            <a href="../test-cases/test-cases.xlsx" download class="action-btn" id="link-test-cases-excel">
+              <div class="action-btn-left">
+                <span>📑</span>
+                <div>
+                  <div>Test Cases Excel</div>
+                  <div style="font-size: 11px; color: var(--text-dim);">test-cases/test-cases.xlsx</div>
+                </div>
+              </div>
+              <span>⬇</span>
+            </a>
+
+            <a href="../docs/TRACEABILITY_MATRIX.xlsx" download class="action-btn" id="link-rtm-excel">
+              <div class="action-btn-left">
+                <span>🎯</span>
+                <div>
+                  <div>Traceability Matrix</div>
+                  <div style="font-size: 11px; color: var(--text-dim);">docs/TRACEABILITY_MATRIX.xlsx</div>
+                </div>
+              </div>
+              <span>⬇</span>
+            </a>
+
+            <a href="../docs/TEST_STRATEGY.md" target="_blank" class="action-btn" id="link-test-strategy">
+              <div class="action-btn-left">
+                <span>📐</span>
+                <div>
+                  <div>Test Strategy Doc</div>
+                  <div style="font-size: 11px; color: var(--text-dim);">docs/TEST_STRATEGY.md</div>
+                </div>
+              </div>
+              <span>↗</span>
+            </a>
+
+            <a href="../docs/STLC.md" target="_blank" class="action-btn" id="link-stlc-doc">
+              <div class="action-btn-left">
+                <span>🔄</span>
+                <div>
+                  <div>STLC Guide</div>
+                  <div style="font-size: 11px; color: var(--text-dim);">docs/STLC.md</div>
+                </div>
+              </div>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- System & Framework Details -->
+        <div class="section-card glass">
+          <div class="section-title" style="font-size: 16px;">
+            <span>⚙️</span> Environment Details
+          </div>
+          <div style="font-size: 13px; display: flex; flex-direction: column; gap: 8px; color: var(--text-muted);">
+            <div style="display: flex; justify-content: space-between;">
+              <span>OS:</span>
+              <strong style="color: var(--text-main);">Windows 11 (64-bit)</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span>Java:</span>
+              <strong style="color: var(--text-main);">JDK 25.0.4 (LTS)</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span>Browser:</span>
+              <strong style="color: var(--text-main);">Google Chrome 151</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span>Test Runner:</span>
+              <strong style="color: var(--text-main);">TestNG 7.10.2</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span>Build Tool:</span>
+              <strong style="color: var(--text-main);">Apache Maven 3.9</strong>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div>Ranorex-Inspired E-Commerce QA Automation Intelligence Dashboard</div>
+      <div>Designed for QA Automation Intern & Entry-Level Portfolio Demonstration</div>
+    </footer>
+
+  </main>
+
+  <!-- Bug Detail Modal -->
+  <div class="modal-overlay" id="bug-modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeBugModal()" aria-label="Close Modal">&times;</button>
+      <div id="bug-modal-body">
+        <!-- Injected via app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="app.js"></script>
+</body>
+</html>

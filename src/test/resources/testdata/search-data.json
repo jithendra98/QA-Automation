@@ -1,0 +1,32 @@
+[
+  {
+    "searchTerm": "Top",
+    "expectedResults": "positive",
+    "description": "Search for existing product category"
+  },
+  {
+    "searchTerm": "Tshirt",
+    "expectedResults": "positive",
+    "description": "Search for T-shirt products"
+  },
+  {
+    "searchTerm": "Jean",
+    "expectedResults": "positive",
+    "description": "Search for Jean products"
+  },
+  {
+    "searchTerm": "xyznonexistent12345",
+    "expectedResults": "empty",
+    "description": "Search for non-existent product"
+  },
+  {
+    "searchTerm": "!@#$%^&*()",
+    "expectedResults": "empty",
+    "description": "Search with special characters only"
+  },
+  {
+    "searchTerm": "",
+    "expectedResults": "all",
+    "description": "Empty search term"
+  }
+]

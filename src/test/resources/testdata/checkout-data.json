@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Valid checkout information",
+    "firstName": "John",
+    "lastName": "Doe",
+    "zipCode": "12345",
+    "expectedResult": "success"
+  },
+  {
+    "scenario": "Missing first name",
+    "firstName": "",
+    "lastName": "Doe",
+    "zipCode": "12345",
+    "expectedResult": "error"
+  },
+  {
+    "scenario": "Missing last name",
+    "firstName": "John",
+    "lastName": "",
+    "zipCode": "12345",
+    "expectedResult": "error"
+  },
+  {
+    "scenario": "Missing zip code",
+    "firstName": "John",
+    "lastName": "Doe",
+    "zipCode": "",
+    "expectedResult": "error"
+  },
+  {
+    "scenario": "All fields empty",
+    "firstName": "",
+    "lastName": "",
+    "zipCode": "",
+    "expectedResult": "error"
+  },
+  {
+    "scenario": "Special characters in name",
+    "firstName": "John@#$",
+    "lastName": "Doe!%^",
+    "zipCode": "12345",
+    "expectedResult": "success"
+  }
+]
